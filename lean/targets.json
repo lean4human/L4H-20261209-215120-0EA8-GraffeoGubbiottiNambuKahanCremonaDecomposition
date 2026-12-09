@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-215120-0EA8-GraffeoGubbiottiNambuKahanCremonaDecomposition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each pair $A,B$ and step size $h$ satisfying the stated hypotheses, consider the\nthree-dimensional Nambu system $\\dot x=\\nabla H_1(x)\\times\\nabla H_2(x)$ with\n$H_1(x)=x^{\\mathsf T}Ax$ and $H_2(x)=x^{\\mathsf T}Bx$.\n\nFor $X=(x_0,x_1,x_2,w)\\in\\mathbb{C}^4$, put $x=(x_0,x_1,x_2)^{\\mathsf T}$ and define\nthe linear map $L_x\\colon\\mathbb{C}^3\\to\\mathbb{C}^3$ by\n$L_x(v)=(Ax)\\times(Bv)+(Av)\\times(Bx)$, extending the real matrices to $\\mathbb{C}$.\nPut $K(X)=wI_3-2hL_x$. The homogeneous Kahan–Hirota–Kimura lift is\n$F_{A,B,h}(X)=(\\operatorname{adj}(K(X))x,\\det K(X))$.\nThe cubic lift of the standard Cremona transformation is\n$$\nC(x_0,x_1,x_2,w)=(x_1x_2w,\\ x_0x_2w,\\ x_0x_1w,\\ x_0x_1x_2).\n$$\n\nProve that there exist invertible complex $4\\times4$ matrices $L_1,L_2$ such that\n$$\nF_{A,B,h}(X)=L_2 C(L_1X)\\qquad\\text{for every }X\\in\\mathbb{C}^4.\n$$",
+          "title": "Graffeo–Gubbiotti’s Cremona factorization of the quadratic Nambu Kahan–Hirota–Kimura map for positive-definite pairs with simple pencil spectrum",
+          "value": "The identity extends the Euler-top factorization in Lemma 2.6 to quadratic Nambu systems on this pencil range and gives an exact cubic lift of the decomposition."
+        },
+        "zh": {
+          "statement": "对满足所列假设的每一对矩阵 $A,B$ 和每个步长 $h$，考虑三维 Nambu 系统\n$\\dot x=\\nabla H_1(x)\\times\\nabla H_2(x)$，其中\n$H_1(x)=x^{\\mathsf T}Ax$，$H_2(x)=x^{\\mathsf T}Bx$。\n\n对 $X=(x_0,x_1,x_2,w)\\in\\mathbb{C}^4$，记 $x=(x_0,x_1,x_2)^{\\mathsf T}$。\n将实矩阵延拓到 $\\mathbb{C}$，定义线性映射 $L_x\\colon\\mathbb{C}^3\\to\\mathbb{C}^3$\n为 $L_x(v)=(Ax)\\times(Bv)+(Av)\\times(Bx)$，并令 $K(X)=wI_3-2hL_x$。\n离散化的齐次提升为 $F_{A,B,h}(X)=(\\operatorname{adj}(K(X))x,\\det K(X))$。\n标准 Cremona 变换的三次齐次提升为\n$$\nC(x_0,x_1,x_2,w)=(x_1x_2w,\\ x_0x_2w,\\ x_0x_1w,\\ x_0x_1x_2).\n$$\n\n证明存在可逆的复 $4\\times4$ 矩阵 $L_1,L_2$，使得\n$$\nF_{A,B,h}(X)=L_2 C(L_1X)\\qquad\\text{对所有 }X\\in\\mathbb{C}^4\\text{ 成立。}\n$$",
+          "title": "Graffeo–Gubbiotti 二次 Nambu 系统 Kahan–Hirota–Kimura 映射的 Cremona 分解（正定矩阵对的单谱情形）",
+          "value": "该恒等式把引理 2.6 的欧拉陀螺分解推广到这一矩阵铅笔范围内的二次 Nambu 系统，并给出分解的精确三次齐次提升。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michele Graffeo",
+          "Giorgio Gubbiotti"
+        ],
+        "locator": "§7.1, Remark 7.7, printed pp. 35–37, especially pp. 35–36 at (7.13)–(7.16). The factorization clause asks for an analogue of Lemma 2.6.",
+        "path": "README.md",
+        "prior_credit": "Michele Graffeo and Giorgio Gubbiotti prove the Euler-top factorization in Lemma 2.6 and propose the Nambu analogue in Remark 7.7. The cited TrureTuring theorem proves the homogeneous lift identity for real positive-definite pairs with simple pencil spectrum and all positive real steps.",
+        "revision": "084e94f1143d9496d1d387f570dd4f500a2e34b7",
+        "sha256": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b"
+      },
+      "state": "preparing",
+      "target_digest": "e704ae8b666a1e81497c132f38ee92397b87dfb7246a06400571acb10c395bfa"
+    }
+  }
 }
