@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "three-dimensional Nambu system $\\dot x=\\nabla H_1(x)\\times\\nabla H_2(x)$ with\n$H_1(x)=x^{\\mathsf T}Ax$ and $H_2(x)=x^{\\mathsf T}Bx$.\n\nFor $X=(x_0,x_1,x_2,w)\\in\\mathbb{C}^4$, put $x=(x_0,x_1,x_2)^{\\mathsf T}$ and define\nthe linear map $L_x\\colon\\mathbb{C}^3\\to\\mathbb{C}^3$ by\n$L_x(v)=(Ax)\\times(Bv)+(Av)\\times(Bx)$, extending the real matrices to $\\mathbb{C}$.",
+      "id": "nambu-linear-part",
+      "lean_fragment": "NambuCremonaTarget.nambuLinearPart (A B : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℂ) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun i j =>\n    crossProduct (A.map (algebraMap ℝ ℂ) *ᵥ x)\n        (B.map (algebraMap ℝ ℂ) *ᵥ (Pi.single j 1)) i +\n      crossProduct (A.map (algebraMap ℝ ℂ) *ᵥ (Pi.single j 1))\n        (B.map (algebraMap ℝ ℂ) *ᵥ x) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $K(X)=wI_3-2hL_x$. The homogeneous Kahan–Hirota–Kimura lift is",
+      "id": "kahan-matrix",
+      "lean_fragment": "  (X 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ) -\n    (2 * (h : ℂ)) • NambuCremonaTarget.nambuLinearPart A B (fun i : Fin 3 => X i.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_{A,B,h}(X)=(\\operatorname{adj}(K(X))x,\\det K(X))$.",
+      "id": "homogeneous-kahan-lift",
+      "lean_fragment": "Fin.snoc ((NambuCremonaTarget.kahanMatrix A B h X).adjugate *ᵥ (fun i : Fin 3 => X i.castSucc))\n    (NambuCremonaTarget.kahanMatrix A B h X).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cubic lift of the standard Cremona transformation is\n$$\nC(x_0,x_1,x_2,w)=(x_1x_2w,\\ x_0x_2w,\\ x_0x_1w,\\ x_0x_1x_2).\n$$",
+      "id": "standard-cremona-lift",
+      "lean_fragment": "  ![X 1 * X 2 * X 3, X 0 * X 2 * X 3, X 0 * X 1 * X 3, X 0 * X 1 * X 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrices $A,B\\in\\mathbb{R}^{3\\times3}$ are symmetric positive definite, and the step size $h$ is real and positive.",
+      "id": "positive-definite-inputs-and-step",
+      "lean_fragment": "  ∀ A B : Matrix (Fin 3) (Fin 3) ℝ, A.PosDef → B.PosDef →\n    (∀ t : ℝ, 2 ≤ (B - t • A).rank) →\n      ∀ h : ℝ, 0 < h →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\operatorname{rank}(B-tA)\\ge 2$ for every $t\\in\\mathbb{R}$.",
+      "id": "pencil-rank",
+      "lean_fragment": "    (∀ t : ℝ, 2 ≤ (B - t • A).rank) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exist invertible complex $4\\times4$ matrices $L_1,L_2$ such that\n$$\nF_{A,B,h}(X)=L_2 C(L_1X)\\qquad\\text{for every }X\\in\\mathbb{C}^4.\n$$",
+      "id": "factorization",
+      "lean_fragment": "        ∃ l₁ l₂ : Matrix (Fin 4) (Fin 4) ℂ,\n          IsUnit l₁.det ∧ IsUnit l₂.det ∧\n            ∀ X : Fin 4 → ℂ, NambuCremonaTarget.kahan A B h X = l₂ *ᵥ NambuCremonaTarget.cremona (l₁ *ᵥ X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-084e94f1143d9496d1d387f570dd4f500a2e34b7",
+  "reading": {
+    "en": {
+      "contribution": "The frozen problem asks for an exact cubic lift identity on the positive-definite simple-pencil range, for every positive real step and all complex homogeneous vectors. The type (A)–(i) conjugacy question and base-point incidence require separate arguments.",
+      "credit": "Michele Graffeo and Giorgio Gubbiotti posed the Nambu question and proved the Euler-top factorization. The pinned TrureTuring result proves the recorded homogeneous factorization on the stated range.",
+      "motivation": "Remark 7.7 asks for a Nambu analogue of the Euler-top Cremona factorization in Lemma 2.6. It connects the Kahan–Hirota–Kimura map of two quadratic Hamiltonians with standard Cremona geometry.",
+      "statement": "For each pair $A,B$ and step size $h$ satisfying the stated hypotheses, consider the\nthree-dimensional Nambu system $\\dot x=\\nabla H_1(x)\\times\\nabla H_2(x)$ with\n$H_1(x)=x^{\\mathsf T}Ax$ and $H_2(x)=x^{\\mathsf T}Bx$.\n\nFor $X=(x_0,x_1,x_2,w)\\in\\mathbb{C}^4$, put $x=(x_0,x_1,x_2)^{\\mathsf T}$ and define\nthe linear map $L_x\\colon\\mathbb{C}^3\\to\\mathbb{C}^3$ by\n$L_x(v)=(Ax)\\times(Bv)+(Av)\\times(Bx)$, extending the real matrices to $\\mathbb{C}$.\nPut $K(X)=wI_3-2hL_x$. The homogeneous Kahan–Hirota–Kimura lift is\n$F_{A,B,h}(X)=(\\operatorname{adj}(K(X))x,\\det K(X))$.\nThe cubic lift of the standard Cremona transformation is\n$$\nC(x_0,x_1,x_2,w)=(x_1x_2w,\\ x_0x_2w,\\ x_0x_1w,\\ x_0x_1x_2).\n$$\n\nProve that there exist invertible complex $4\\times4$ matrices $L_1,L_2$ such that\n$$\nF_{A,B,h}(X)=L_2 C(L_1X)\\qquad\\text{for every }X\\in\\mathbb{C}^4.\n$$",
+      "title": "Graffeo–Gubbiotti’s Cremona factorization of the quadratic Nambu Kahan–Hirota–Kimura map for positive-definite pairs with simple pencil spectrum"
+    },
+    "zh": {
+      "contribution": "冻结题面要求在实对称正定的单谱矩阵铅笔范围内，对每个正实步长和所有复齐次向量给出精确三次提升恒等式。(A)–(i) 型射影共轭和基点配置各有独立的论证义务。",
+      "credit": "Michele Graffeo 和 Giorgio Gubbiotti 证明了欧拉陀螺的分解并提出 Nambu 类比。固定提交的 TrureTuring 声明证明本题所录范围的齐次分解。",
+      "motivation": "Graffeo 与 Gubbiotti 在注 7.7 中提出引理 2.6 的 Nambu 类比，将两个二次哈密顿量的 Kahan–Hirota–Kimura 离散映射与标准 Cremona 几何联系起来。",
+      "statement": "对满足所列假设的每一对矩阵 $A,B$ 和每个步长 $h$，考虑三维 Nambu 系统\n$\\dot x=\\nabla H_1(x)\\times\\nabla H_2(x)$，其中\n$H_1(x)=x^{\\mathsf T}Ax$，$H_2(x)=x^{\\mathsf T}Bx$。\n\n对 $X=(x_0,x_1,x_2,w)\\in\\mathbb{C}^4$，记 $x=(x_0,x_1,x_2)^{\\mathsf T}$。\n将实矩阵延拓到 $\\mathbb{C}$，定义线性映射 $L_x\\colon\\mathbb{C}^3\\to\\mathbb{C}^3$\n为 $L_x(v)=(Ax)\\times(Bv)+(Av)\\times(Bx)$，并令 $K(X)=wI_3-2hL_x$。\n离散化的齐次提升为 $F_{A,B,h}(X)=(\\operatorname{adj}(K(X))x,\\det K(X))$。\n标准 Cremona 变换的三次齐次提升为\n$$\nC(x_0,x_1,x_2,w)=(x_1x_2w,\\ x_0x_2w,\\ x_0x_1w,\\ x_0x_1x_2).\n$$\n\n证明存在可逆的复 $4\\times4$ 矩阵 $L_1,L_2$，使得\n$$\nF_{A,B,h}(X)=L_2 C(L_1X)\\qquad\\text{对所有 }X\\in\\mathbb{C}^4\\text{ 成立。}\n$$",
+      "title": "Graffeo–Gubbiotti 二次 Nambu 系统 Kahan–Hirota–Kimura 映射的 Cremona 分解（正定矩阵对的单谱情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-215120-0EA8-GraffeoGubbiottiNambuKahanCremonaDecomposition",
+  "review_scope": {
+    "boundary_cases": "The hypothesis admits a rank drop to exactly two. A zero step and repeated pencil eigenvalues lie outside the assumptions. The polynomial equality includes the zero vector, points at infinity and inputs with singular K.",
+    "correspondence": {
+      "conclusion": "For each admitted pair and step, the same two invertible complex four-by-four factors apply to all complex four-vectors. Their order is the first factor, standard cubic Cremona lift, then the second factor.",
+      "correspondence": "The target uses the same cross-product columns, homogeneous coordinate order, scalar sign and factor of two, adjugate and determinant, and cubic monomials as the manuscript. The quantifiers, unit determinants and action order match the archive.",
+      "definitions": "Use the Nambu system in (7.13), the quadratic KHK formula (2.3), and the reciprocal Cremona map (1.1). The manuscript specifies the polar derivative, homogeneous Kahan matrix, adjugate-determinant lift, and cubic Cremona coordinates.",
+      "hypotheses": "Every real symmetric positive-definite three-by-three pair must satisfy the rank bound for every real pencil parameter, and the step may be any positive real. The rank bound is the archive’s precise simple-pencil condition.",
+      "reviewer": "site-review-bH16SOLUy_-ywtaTumiXbWdo1HaXuTne4TeMtJISxkQ",
+      "scope": "The obligation is the archived factorization. The paper’s type (A)–(i) conjugacy, the disposition of eight base points on twelve planes, and the relationship of its base-locus criterion to the pencil rank bound have separate proof obligations.",
+      "source_statement": "Remark 7.7, printed pp. 35–36, proposes a Nambu analogue of Lemma 2.6 in its type (A)–(i) conjecture. The archive records the specific homogeneous decomposition for a simple pencil."
+    },
+    "dependencies": "The mathematical sources are (1.1), Definition 2.1 and Remark 2.2, Lemma 2.6, and Remark 7.7 of arXiv:2301.09129v2. The exact formal scope is pinned in the archived TrureTuring claim, with only Mathlib imported by the frozen Target.",
+    "domains": "The input matrices and step, including the pencil parameter, are real. The matrices act after scalar extension to the complex field on three affine coordinates. The factors and the universal homogeneous input are complex and four-dimensional.",
+    "nonvacuity": "Take A=I, B diagonal with entries 1, 2, 3, and h=1. Both matrices are positive definite, and at most one diagonal entry of B−tA vanishes. The lift is nonzero at X=(0,0,0,1).",
+    "preparer": "site-publication-084e94f1143d9496d1d387f570dd4f500a2e34b7",
+    "reviewer": "site-review-bH16SOLUy_-ywtaTumiXbWdo1HaXuTne4TeMtJISxkQ",
+    "source_sha256": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b",
+    "target_digest": "e704ae8b666a1e81497c132f38ee92397b87dfb7246a06400571acb10c395bfa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michele Graffeo",
+      "Giorgio Gubbiotti"
+    ],
+    "locator": "§7.1, Remark 7.7, printed pp. 35–37, especially pp. 35–36 at (7.13)–(7.16). The factorization clause asks for an analogue of Lemma 2.6.",
+    "path": "README.md",
+    "prior_credit": "Michele Graffeo and Giorgio Gubbiotti prove the Euler-top factorization in Lemma 2.6 and propose the Nambu analogue in Remark 7.7. The cited TrureTuring theorem proves the homogeneous lift identity for real positive-definite pairs with simple pencil spectrum and all positive real steps.",
+    "revision": "084e94f1143d9496d1d387f570dd4f500a2e34b7",
+    "sha256": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b"
+  },
+  "source_digest": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b",
+  "sources": {
+    "README.md": {
+      "sha256": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix\n\n/- The lift and target follow TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5,\n   D5/S3/FluidDynamics/Solitons/NambuKahanCremonaDecomposition.lean, lines 26–55. -/\n\nnoncomputable def NambuCremonaTarget.nambuLinearPart (A B : Matrix (Fin 3) (Fin 3) ℝ) (x : Fin 3 → ℂ) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  fun i j =>\n    crossProduct (A.map (algebraMap ℝ ℂ) *ᵥ x)\n        (B.map (algebraMap ℝ ℂ) *ᵥ (Pi.single j 1)) i +\n      crossProduct (A.map (algebraMap ℝ ℂ) *ᵥ (Pi.single j 1))\n        (B.map (algebraMap ℝ ℂ) *ᵥ x) i\n\n/-- The source KHK matrix, with its linear part written by cross-product columns. -/\nnoncomputable def NambuCremonaTarget.kahanMatrix (A B : Matrix (Fin 3) (Fin 3) ℝ) (h : ℝ) (X : Fin 4 → ℂ) :\n    Matrix (Fin 3) (Fin 3) ℂ :=\n  (X 3) • (1 : Matrix (Fin 3) (Fin 3) ℂ) -\n    (2 * (h : ℂ)) • NambuCremonaTarget.nambuLinearPart A B (fun i : Fin 3 => X i.castSucc)\n\n/-- The homogeneous KHK lift of the quadratic Nambu system. -/\nnoncomputable def NambuCremonaTarget.kahan (A B : Matrix (Fin 3) (Fin 3) ℝ) (h : ℝ) (X : Fin 4 → ℂ) : Fin 4 → ℂ :=\n  Fin.snoc ((NambuCremonaTarget.kahanMatrix A B h X).adjugate *ᵥ (fun i : Fin 3 => X i.castSucc))\n    (NambuCremonaTarget.kahanMatrix A B h X).det\n\n/-- The standard cubic Cremona lift in four homogeneous coordinates. -/\nnoncomputable def NambuCremonaTarget.cremona (X : Fin 4 → ℂ) : Fin 4 → ℂ :=\n  ![X 1 * X 2 * X 3, X 0 * X 2 * X 3, X 0 * X 1 * X 3, X 0 * X 1 * X 2]\n\ndef wishpool_target_prop : Prop :=\n  ∀ A B : Matrix (Fin 3) (Fin 3) ℝ, A.PosDef → B.PosDef →\n    (∀ t : ℝ, 2 ≤ (B - t • A).rank) →\n      ∀ h : ℝ, 0 < h →\n        ∃ l₁ l₂ : Matrix (Fin 4) (Fin 4) ℂ,\n          IsUnit l₁.det ∧ IsUnit l₂.det ∧\n            ∀ X : Fin 4 → ℂ, NambuCremonaTarget.kahan A B h X = l₂ *ᵥ NambuCremonaTarget.cremona (l₁ *ᵥ X)\n",
+    "state": "preparing",
+    "target_digest": "e704ae8b666a1e81497c132f38ee92397b87dfb7246a06400571acb10c395bfa"
+  },
+  "target_id": "proposition"
+}
