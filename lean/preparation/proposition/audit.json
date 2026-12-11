@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The polarization is defined for all complex x, including x=0, at which both terms vanish. Here x uses the first three entries of the homogeneous vector.",
+      "clause": "nambu-linear-part",
+      "conclusion": "The Lean entry at row i and column j is the i-th coordinate of (Ax) cross (B e_j) plus (A e_j) cross (Bx), implementing exactly the polarized map in the manuscript.",
+      "definitions": "The Hamiltonians in (7.13) are the quadratic forms for A and B. Their gradients are 2Ax and 2Bx by symmetry. The Jacobian of their cross product is four times the displayed L_x.",
+      "dependencies": "The cross product and real-to-complex entry map are Mathlib operations. Equation (7.13) identifies the continuous field whose Jacobian enters (2.3).",
+      "hypotheses": "Real symmetry is part of each positive-definiteness input. The matrix entries are mapped along the real-to-complex algebra map before the two cross products.",
+      "nonvacuity": "For A equal to the identity and B diagonal with entries 1, 2 and 3, take x and v equal to the first and second basis vectors. The resulting cross product derivative column is nonzero.",
+      "quantifiers": "For each allowed pair and each complex x, the linear operator acts on any complex three-vector v. Its basis columns determine every such value.",
+      "scope_and_credit": "Graffeo and Gubbiotti describe the Nambu system in (7.13). The frozen definition uses its polarization to express the discretization algebraically.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At w=0 this polynomial matrix still has a value. The target identity includes this hyperplane and the affine chart w=1.",
+      "clause": "kahan-matrix",
+      "conclusion": "The target subtracts the scalar multiple 2h of the polarized operator from w times the identity. Its sign and coefficient match the manuscript.",
+      "definitions": "For the homogeneous quadratic vector field f, Euler’s identity gives Df(x)x=2f(x). The update in (2.3) then equals (I−h Df(x)/2)⁻¹x wherever that matrix is invertible. Substituting Df(x)=4L_x and homogenizing gives K=wI−2hL_x.",
+      "dependencies": "This clause uses the linear-part definition, the half-step Jacobian in (2.3), and the complex compactification described in Remark 2.2.",
+      "hypotheses": "The proof obligation assumes a positive real step. The algebraic definition embeds that real number into the complex field and takes w from X at index 3.",
+      "nonvacuity": "The vector (0,0,0,1) makes K the identity for every permissible pair and step, so the rational representative has an affine chart with invertible K.",
+      "quantifiers": "The step h is fixed with the input matrices, while the matrix K is evaluated at each complex homogeneous vector X.",
+      "scope_and_credit": "The paper specifies the rational KHK update and its compactification. The archive fixes this homogeneous matrix representative for the recorded range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singular K and X=0 still have defined polynomial lift values, including possible zero outputs over projective base loci.",
+      "clause": "homogeneous-kahan-lift",
+      "conclusion": "On the affine chart with invertible K the ratio by the last coordinate is the KHK affine vector. Lean gives the same four polynomial coordinates by Fin.snoc.",
+      "definitions": "The first three entries are the classical adjugate of the three-by-three matrix K times its affine part x. The fourth entry is det K.",
+      "dependencies": "This uses the classical adjugate and determinant operations and the matrix definition above. The adjugate identity connects the lift to (2.3).",
+      "hypotheses": "The expression is polynomial in the homogeneous coordinates and uses the Kahan matrix specified in the preceding definition.",
+      "nonvacuity": "For X=(0,0,0,1), K is the identity and the output is (0,0,0,1). This gives a nonzero instance of the lift.",
+      "quantifiers": "For fixed A, B and h the lift is a complex four-vector for every complex four-vector X.",
+      "scope_and_credit": "The adjugate-determinant lift is the specific representative in the archived formal statement of the Nambu analogue.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With exactly one zero input coordinate, only the product omitting it is nonzero. With two or more zeros, the four-vector of products vanishes.",
+      "clause": "standard-cremona-lift",
+      "conclusion": "The Lean vector has the four cubic products in the manuscript order. Evaluating on inputs with all four coordinates nonzero represents c₃.",
+      "definitions": "Clearing all denominators in the reciprocal map c₃ of (1.1) yields the four listed products, each omitting the coordinate in its own position.",
+      "dependencies": "Equation (1.1) gives the projective reciprocal map, and Lemma 2.6 places that standard map between the two linear factors.",
+      "hypotheses": "The homogeneous coordinates have order x₀, x₁, x₂, w in the manuscript and the indices 0, 1, 2, 3 in Lean.",
+      "nonvacuity": "For example C evaluated at (1,1,1,1) gives (1,1,1,1), consistent with the reciprocal Cremona map on its dense torus.",
+      "quantifiers": "The Cremona lift acts on an arbitrary complex four-vector, including inputs with vanishing coordinates.",
+      "scope_and_credit": "The paper uses the standard Cremona map. The manuscript fixes its standard cubic representative with explicit coordinate ordering.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative steps are excluded by 0<h. Singular or merely semidefinite inputs are excluded by the two PosDef assumptions.",
+      "clause": "positive-definite-inputs-and-step",
+      "conclusion": "The exact lift assertion is available for every pair and positive step in this range, with factors permitted to depend on all three input parameters.",
+      "definitions": "For real matrices the Mathlib PosDef predicate gives symmetry together with strict positivity of the quadratic form on nonzero real vectors.",
+      "dependencies": "The manuscript inputs agree with (7.13), the positive-definite description after (7.16), and the positive step in Definition 2.1 and Remark 2.2.",
+      "hypotheses": "The chained implications require A.PosDef, B.PosDef, the pencil condition, and then 0<h before choosing either complex factor.",
+      "nonvacuity": "The identity A, the diagonal B with entries 1, 2, 3, and h=1 satisfy both positive-definiteness assumptions and the real rank bound.",
+      "quantifiers": "A and B range over every real three-by-three pair satisfying the two positivity predicates and the pencil bound. For each such pair, h ranges over every positive real.",
+      "scope_and_credit": "The paper calls h a positive discretization parameter. The archived target and Lean proposition explicitly quantify over the whole positive real range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank two is allowed at a simple generalized eigenvalue. A repeated generalized eigenvalue would give a rank of at most one after positive-definite reduction.",
+      "clause": "pencil-rank",
+      "conclusion": "The Lean fragment spells out the real quantifier, multiplication of A by t, subtraction from B, and the inclusive lower bound two.",
+      "definitions": "B−tA is a real matrix pencil and the linear-algebra condition is rank at least two. For symmetric positive-definite A and B this encodes simple generalized spectrum via congruence by A⁻¹ᐟ².",
+      "dependencies": "The condition is taken from the archived TrureTuring claim. The source discussion of genericity is the eight distinct base points after (7.16).",
+      "hypotheses": "Both positive-definiteness conditions remain in force. The rank bound is imposed at all real t, including generalized eigenvalues.",
+      "nonvacuity": "For A=I and B diagonal with entries 1, 2, 3, at most one diagonal entry of B−tA can vanish for any real t.",
+      "quantifiers": "The inner rank condition holds for every real scalar t, for each admissible fixed A and B. There is no bound on the parameter t.",
+      "scope_and_credit": "The archive specifies the matrix-pencil range for this factorization. The relationship to the paper’s geometric base-point criterion remains a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is required even at X=0, at infinity, and at potential projective base vectors, where the specified polynomial lifts still evaluate.",
+      "clause": "factorization",
+      "conclusion": "The frozen conclusion is exact vector equality F(X)=L₂ C(L₁X). The order is L₁ on the input, then Cremona, then L₂ on the output.",
+      "definitions": "For a square complex matrix, IsUnit on its determinant expresses invertibility. The operator mulVec gives matrix action on a column vector.",
+      "dependencies": "The clause uses the two lifts fixed in the preceding clauses. The pinned result has the same claim by unfolding corresponding definitions, as confirmed by direct text comparison.",
+      "hypotheses": "The two unit-determinant conditions are conjoined with the universal equality. The factors may depend on the admitted pair and step.",
+      "nonvacuity": "The allowed diagonal pencil gives actual input instances and at X=(0,0,0,1) the Kahan lift is nonzero. The determinant predicates also force both witnesses to be invertible.",
+      "quantifiers": "After A, B and h have been fixed with their hypotheses, a single pair of complex matrices is chosen, then the equality quantifies over every complex X.",
+      "scope_and_credit": "Remark 7.7 proposes the Nambu analogue of Lemma 2.6. The pinned TrureTuring declaration establishes this factorization on the archived range. Type (A)–(i) conjugacy and the eight-point configuration retain their own obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c153b49b994a0c3a03a00b1769342d80b7f188312994495de03f6a1ff81ab9c6",
+  "repository": "lean4human/L4H-20261209-215120-0EA8-GraffeoGubbiottiNambuKahanCremonaDecomposition",
+  "reviewer_operation": "site-review-bH16SOLUy_-ywtaTumiXbWdo1HaXuTne4TeMtJISxkQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the full frozen proposition. Equation (7.13) and the positive-definite discussion give the input system. Definition 2.1 and Remark 2.2 give the positive step, KHK formula, and complex compactification. Formula (1.1) and Lemma 2.6 give the standard Cremona composition used in the Nambu analogue posed in Remark 7.7. The source archive specifies the universal real pencil rank bound and exact polynomial lift equality. The frozen hypotheses, both invertibility obligations, and the order and domain of universal equality match the manuscript and target in both languages.",
+  "source_digest": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b",
+  "target_id": "proposition"
+}

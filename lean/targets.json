@@ -24,6 +24,30 @@
           "value": "该恒等式把引理 2.6 的欧拉陀螺分解推广到这一矩阵铅笔范围内的二次 Nambu 系统，并给出分解的精确三次齐次提升。"
         }
       },
+      "review": {
+        "boundary_cases": "The hypothesis admits a rank drop to exactly two. A zero step and repeated pencil eigenvalues lie outside the assumptions. The polynomial equality includes the zero vector, points at infinity and inputs with singular K.",
+        "correspondence": {
+          "conclusion": "For each admitted pair and step, the same two invertible complex four-by-four factors apply to all complex four-vectors. Their order is the first factor, standard cubic Cremona lift, then the second factor.",
+          "correspondence": "The target uses the same cross-product columns, homogeneous coordinate order, scalar sign and factor of two, adjugate and determinant, and cubic monomials as the manuscript. The quantifiers, unit determinants and action order match the archive.",
+          "definitions": "Use the Nambu system in (7.13), the quadratic KHK formula (2.3), and the reciprocal Cremona map (1.1). The manuscript specifies the polar derivative, homogeneous Kahan matrix, adjugate-determinant lift, and cubic Cremona coordinates.",
+          "hypotheses": "Every real symmetric positive-definite three-by-three pair must satisfy the rank bound for every real pencil parameter, and the step may be any positive real. The rank bound is the archive’s precise simple-pencil condition.",
+          "reviewer": "site-review-bH16SOLUy_-ywtaTumiXbWdo1HaXuTne4TeMtJISxkQ",
+          "scope": "The obligation is the archived factorization. The paper’s type (A)–(i) conjugacy, the disposition of eight base points on twelve planes, and the relationship of its base-locus criterion to the pencil rank bound have separate proof obligations.",
+          "source_statement": "Remark 7.7, printed pp. 35–36, proposes a Nambu analogue of Lemma 2.6 in its type (A)–(i) conjecture. The archive records the specific homogeneous decomposition for a simple pencil."
+        },
+        "dependencies": "The mathematical sources are (1.1), Definition 2.1 and Remark 2.2, Lemma 2.6, and Remark 7.7 of arXiv:2301.09129v2. The exact formal scope is pinned in the archived TrureTuring claim, with only Mathlib imported by the frozen Target.",
+        "domains": "The input matrices and step, including the pencil parameter, are real. The matrices act after scalar extension to the complex field on three affine coordinates. The factors and the universal homogeneous input are complex and four-dimensional.",
+        "evidence": {
+          "audit_sha256": "99f4e48b2a66e77dbea98f3a40e0637b676961ee72d103fbe7535d9b384ccdef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c153b49b994a0c3a03a00b1769342d80b7f188312994495de03f6a1ff81ab9c6"
+        },
+        "nonvacuity": "Take A=I, B diagonal with entries 1, 2, 3, and h=1. Both matrices are positive definite, and at most one diagonal entry of B−tA vanishes. The lift is nonzero at X=(0,0,0,1).",
+        "preparer": "site-publication-084e94f1143d9496d1d387f570dd4f500a2e34b7",
+        "reviewer": "site-review-bH16SOLUy_-ywtaTumiXbWdo1HaXuTne4TeMtJISxkQ",
+        "source_sha256": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b",
+        "target_digest": "e704ae8b666a1e81497c132f38ee92397b87dfb7246a06400571acb10c395bfa"
+      },
       "source": {
         "authors": [
           "Michele Graffeo",
@@ -35,7 +59,7 @@
         "revision": "084e94f1143d9496d1d387f570dd4f500a2e34b7",
         "sha256": "b323504918ffce4eb00b2c7bb5af266fefc9dda0659a3f778ce7f21ccbdeac7b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e704ae8b666a1e81497c132f38ee92397b87dfb7246a06400571acb10c395bfa"
     }
   }
